@@ -24,8 +24,8 @@ from PIL import Image
 ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT))
 
-from streamlit_app.utils.gradcam import GradCAM
-from streamlit_app.utils.preprocessing import CIFAR10_CLASSES, preprocess_image
+from utils.gradcam import GradCAM
+from utils.preprocessing import CIFAR10_CLASSES, preprocess_image
 
 # ── Guard ─────────────────────────────────────────────────────────────────────
 if "model" not in st.session_state:

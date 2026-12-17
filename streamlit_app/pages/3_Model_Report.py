@@ -18,7 +18,7 @@ import torch
 ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT))
 
-from streamlit_app.utils.visualization import (
+from utils.visualization import (
     confusion_matrix_fig, per_class_metrics_chart,
     training_curves_chart, per_class_accuracy_bar,
 )

@@ -29,8 +29,8 @@ from PIL import Image
 ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT))
 
-from streamlit_app.utils.preprocessing import CIFAR10_CLASSES, preprocess_image
-from streamlit_app.utils.visualization  import prediction_pie_chart
+from utils.preprocessing import CIFAR10_CLASSES, preprocess_image
+from utils.visualization  import prediction_pie_chart
 
 # FIX: Pillow 10+ compat
 _LANCZOS = Image.Resampling.LANCZOS

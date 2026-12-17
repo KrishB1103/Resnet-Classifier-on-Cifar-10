@@ -27,8 +27,8 @@ from PIL import Image
 ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT))
 
-from streamlit_app.utils.preprocessing import CIFAR10_CLASSES, CIFAR10_MEAN, CIFAR10_STD, get_augmentation_samples
-from streamlit_app.utils.visualization  import class_distribution_bar
+from utils.preprocessing import CIFAR10_CLASSES, CIFAR10_MEAN, CIFAR10_STD, get_augmentation_samples
+from utils.visualization  import class_distribution_bar
 
 # FIX: Pillow 10+ compat
 _NEAREST = Image.Resampling.NEAREST

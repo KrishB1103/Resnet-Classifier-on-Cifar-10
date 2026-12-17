@@ -17,10 +17,10 @@ from PIL import Image, ImageDraw
 ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT))
 
-from streamlit_app.utils.preprocessing import (
+from utils.preprocessing import (
     CIFAR10_CLASSES, preprocess_image, get_augmentation_samples,
 )
-from streamlit_app.utils.visualization import top_k_bar_chart
+from utils.visualization import top_k_bar_chart
 
 _CIFAR_CACHE = Path(tempfile.gettempdir()) / "cifar10_streamlit"
 
