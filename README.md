@@ -221,8 +221,8 @@ training:
 ## Author
 
 **Krish Billa**
-- [LinkedIn](https://www.linkedin.com/in/kabir-patil-7a2a9b30b/)
-- [GitHub](https://github.com/kabirpatil12676)
+- [LinkedIn](https://www.linkedin.com/in/krish-billa-3764482a7/)
+- [GitHub](https://github.com/KrishB1103)
 
 ---
 
