@@ -160,9 +160,9 @@ st.markdown(
 )
 
 col_gh, col_li, col_nb, _ = st.columns([0.9, 0.9, 1.2, 5])
-col_gh.link_button("GitHub", "https://github.com/kabirpatil12676/cifar10-cnn-classifier")
-col_li.link_button("LinkedIn", "https://www.linkedin.com/in/kabir-patil-7a2a9b30b/")
-col_nb.link_button("View Notebook", "https://github.com/kabirpatil12676/cifar10-cnn-classifier/blob/main/notebooks/CIFAR10_Analysis.ipynb")
+col_gh.link_button("GitHub", "https://github.com/KrishB1103/Resnet-Classifier-on-Cifar-10")
+col_li.link_button("LinkedIn", "https://www.linkedin.com/in/krish-billa-3764482a7/")
+col_nb.link_button("View Notebook", "https://github.com/KrishB1103/Resnet-Classifier-on-Cifar-10/blob/main/notebooks/CIFAR10_Analysis.ipynb")
 
 # ═══════════════════════════════════════════════════════════════════════════════
 # STAT CARDS
