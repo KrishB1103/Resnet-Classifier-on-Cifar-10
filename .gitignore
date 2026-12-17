@@ -26,6 +26,7 @@ wheels/
 env/
 venv/
 ENV/
+cifar-cnn-env/
 
 # Jupyter
 .ipynb_checkpoints/

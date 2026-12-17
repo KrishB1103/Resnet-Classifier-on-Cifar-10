@@ -282,29 +282,47 @@ st.markdown('<div class="section-head">Dataset — What the Model Sees</div>', u
 st.caption("One real CIFAR-10 sample per class (32×32 pixels, upscaled for display).")
 
 
+
 @st.cache_data(show_spinner="Loading CIFAR-10 samples…")
 def _get_one_per_class() -> dict[str, bytes]:
     try:
         from torchvision.datasets import CIFAR10
         from torchvision import transforms
-        cache = Path(tempfile.gettempdir()) / "cifar10_streamlit"
-        ds    = CIFAR10(root=str(cache), train=False, download=True,
-                        transform=transforms.ToTensor())
+
+        # Use the CIFAR-10 dataset already downloaded in this project
+        project_root = Path(__file__).resolve().parent.parent
+        cache = project_root / "data" / "cifar10"
+
+        ds = CIFAR10(
+            root=str(cache),
+            train=False,
+            download=False,
+            transform=transforms.ToTensor(),
+        )
+
         out: dict[str, bytes] = {}
+
         for img_t, lbl in ds:
             cls = CLASSES[lbl]
+
             if cls not in out:
                 pil = Image.fromarray(
                     (img_t.permute(1, 2, 0).numpy() * 255).astype(np.uint8)
                 ).resize((96, 96), Image.Resampling.NEAREST)
+
                 buf = io.BytesIO()
                 pil.save(buf, format="PNG")
                 out[cls] = buf.getvalue()
+
             if len(out) == 10:
                 break
+
         return out
-    except Exception:
+
+    except Exception as exc:
+        print(f"Failed to load local CIFAR-10 samples: {exc}")
         return {}
+
 
 
 samples = _get_one_per_class()

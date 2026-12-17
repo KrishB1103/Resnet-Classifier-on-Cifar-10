@@ -11,8 +11,8 @@ seed: 42
 data:
   root: "./data/cifar10"
   batch_size: 128
-  num_workers: 4
-  pin_memory: true
+  num_workers: 0
+  pin_memory: false
   val_split: 0.1            # 10% of train set used for validation
 
   # CIFAR-10 channel-wise mean and std (pre-computed)

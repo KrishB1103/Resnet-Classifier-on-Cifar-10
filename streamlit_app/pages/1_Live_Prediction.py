@@ -17,10 +17,10 @@ from PIL import Image, ImageDraw
 ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT))
 
-from utils.preprocessing import (
+from streamlit_app.utils.preprocessing import (
     CIFAR10_CLASSES, preprocess_image, get_augmentation_samples,
 )
-from utils.visualization import top_k_bar_chart
+from streamlit_app.utils.visualization import top_k_bar_chart
 
 _CIFAR_CACHE = Path(tempfile.gettempdir()) / "cifar10_streamlit"
 
@@ -69,7 +69,7 @@ if model_meta.get("is_fallback"):
 # ── Sidebar ───────────────────────────────────────────────────────────────────
 with st.sidebar:
     st.markdown("### CIFAR-10 Classifier")
-    st.caption("Kabir Patil · ResNet CNN · PyTorch")
+    st.caption("Krish Billa · ResNet CNN · PyTorch")
     st.divider()
     conf_threshold  = st.slider("Confidence Threshold", 0.0, 1.0, 0.5, 0.05)
     top_k           = st.radio("Top-K Predictions", options=[3, 5], index=1, horizontal=True)

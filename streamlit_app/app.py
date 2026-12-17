@@ -27,7 +27,7 @@ st.set_page_config(
 )
 
 # Load model ONCE here so every page can read from session_state
-from utils.model_loader import load_model   # noqa: E402
+from streamlit_app.utils.model_loader import load_model   # noqa: E402
 
 
 @st.cache_resource(show_spinner="Loading model…")

@@ -27,8 +27,8 @@ from PIL import Image
 ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT))
 
-from utils.preprocessing import CIFAR10_CLASSES, CIFAR10_MEAN, CIFAR10_STD, get_augmentation_samples
-from utils.visualization  import class_distribution_bar
+from streamlit_app.utils.preprocessing import CIFAR10_CLASSES, CIFAR10_MEAN, CIFAR10_STD, get_augmentation_samples
+from streamlit_app.utils.visualization  import class_distribution_bar
 
 # FIX: Pillow 10+ compat
 _NEAREST = Image.Resampling.NEAREST
@@ -49,7 +49,7 @@ with st.sidebar:
 
 # ── Load dataset ──────────────────────────────────────────────────────────────
 # FIX: use a cross-platform temp dir instead of hardcoded /tmp/cifar10
-_CACHE_DIR = Path(tempfile.gettempdir()) / "cifar10_streamlit"
+_CACHE_DIR = Path(__file__).resolve().parents[2] / "data" / "cifar10"
 
 @st.cache_data(show_spinner="Loading CIFAR-10 (first run ~170 MB download)…")
 def load_cifar10():

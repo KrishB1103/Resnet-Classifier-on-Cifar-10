@@ -63,13 +63,18 @@ def load_config(config_path: str) -> dict:
 
 
 def get_device() -> torch.device:
-    """Return CUDA device if available, else CPU."""
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    """Select the best available device: CUDA, Apple MPS, or CPU."""
+
+    if torch.cuda.is_available():
+        device = torch.device("cuda")
+
+    elif torch.backends.mps.is_available():
+        device = torch.device("mps")
+
+    else:
+        device = torch.device("cpu")
+
     logger.info("Using device: %s", device)
-    if device.type == "cuda":
-        logger.info("GPU: %s | VRAM: %.1f GB",
-                    torch.cuda.get_device_name(0),
-                    torch.cuda.get_device_properties(0).total_memory / 1e9)
     return device
 
 

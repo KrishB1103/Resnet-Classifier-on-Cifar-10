@@ -278,6 +278,7 @@ class Trainer:
         total           = 0
 
         for batch_idx, (images, labels) in enumerate(self.train_loader, 1):
+            
             images = images.to(self.device, non_blocking=True)
             labels = labels.to(self.device, non_blocking=True)
 
