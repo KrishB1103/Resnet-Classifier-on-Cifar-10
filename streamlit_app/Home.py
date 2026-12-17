@@ -369,7 +369,7 @@ with st.sidebar:
     st.markdown(
         '<p style="font-size:1rem;font-weight:700;color:#e2e8f0;margin-bottom:0.1rem;">'
         'CIFAR-10 Classifier</p>'
-        '<p style="font-size:0.75rem;color:#475569;margin-top:0;">Kabir Patil · ResNet CNN · PyTorch</p>',
+        '<p style="font-size:0.75rem;color:#475569;margin-top:0;">Krish Billa · ResNet CNN · PyTorch</p>',
         unsafe_allow_html=True,
     )
     st.divider()
