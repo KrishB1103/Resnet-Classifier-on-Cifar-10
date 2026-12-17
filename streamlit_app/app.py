@@ -32,7 +32,10 @@ from utils.model_loader import load_model   # noqa: E402
 
 @st.cache_resource(show_spinner="Loading model…")
 def _load():
-    return load_model(ROOT / "checkpoints" / "best_model.pth")
+    model, meta = load_model(ROOT / "checkpoints" / "best_model.pth")
+    if meta.get("is_fallback"):
+        st.error(f"Model checkpoint failed to load: {meta.get('error', 'Checkpoint not found')}")
+    return model, meta
 
 
 model, model_meta = _load()
